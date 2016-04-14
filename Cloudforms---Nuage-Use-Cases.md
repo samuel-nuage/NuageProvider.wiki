@@ -14,4 +14,11 @@ Read is saving network elements inventory in the database that can be viewed thr
 * EMS + Nuage managed inventory: Default neutron implementation + Shim layer call into Nuage to fetch Nuage managed inventory as well.
 
 ### Create/Update/Delete
+These operations are for creating, updating and deleting network elements
+* EMS managed: Default neutron implementation will be able to handle CRUD operations
+* Nuage managed: Shim layer will alter the neutron calls to add Nuage specific information to the CRUD operations
+
 ### Direct VSD operations
+Nuage Network Provider will expose APIs to perform CRUD operations on Nuage managed network elements
+* Through EMS: As discussed above, the operations through EMS will be handled by the Shim layer
+* Through Cloudforms - outside of EMS context: The same Nuage APIs will be exposed to Cloudforms that can be executed to perform the CRUD operations.
